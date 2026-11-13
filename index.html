@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Borzanti — interactive horror stories</title>
+<meta name="description" content="Dracula and Edgar Allan Poe's tales as interactive stories on Android: letters and manuscripts arrive as messages, with choices, clues, sound and art.">
+<link rel="canonical" href="https://ebooks.borzanti.com/">
+<meta name="theme-color" content="#0B0D10">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://ebooks.borzanti.com/">
+<meta property="og:title" content="Dracula and Edgar Allan Poe, told in messages">
+<meta property="og:description" content="Two horror classics as interactive stories for Android. The first chapters are free.">
+<meta property="og:image" content="https://ebooks.borzanti.com/img/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+  :root { color-scheme: dark; --ink: #0B0D10; --line: #2B3442; --bone: #E6DFD0; --bone-dim: #A19C92; --gold: #D9C48A; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; }
+  body { background: var(--ink); color: var(--bone); font-family: Georgia, "Noto Serif", "Times New Roman", serif;
+    min-height: 100svh; display: flex; flex-direction: column; }
+  p { margin: 0; line-height: 1.5; }
+
+  .top { text-align: center; padding: max(18px, env(safe-area-inset-top)) 64px 14px; position: relative; }
+  .top p { font: 700 12px/1.4 Arial, sans-serif; letter-spacing: .22em; color: var(--bone-dim); }
+  .switch { position: absolute; top: max(10px, env(safe-area-inset-top)); right: 16px; background: transparent;
+    border: 1px solid var(--line); color: var(--bone); font: 700 13px/1 Arial, sans-serif; letter-spacing: .08em;
+    padding: 9px 13px; border-radius: 999px; cursor: pointer; }
+
+  /* Um cartão por livro: no celular, um embaixo do outro e os dois cabem quase na primeira tela. */
+  main { flex: 1; display: grid; gap: 12px; padding: 0 16px 16px; }
+  .book { position: relative; overflow: hidden; isolation: isolate; border-radius: 18px; border: 1px solid var(--line);
+    min-height: 42svh; display: flex; flex-direction: column; justify-content: flex-end; padding: 22px 20px; text-decoration: none; color: inherit; }
+  .book img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 15%; z-index: -2;
+    transition: transform 1.2s ease; }
+  .book::after { content: ""; position: absolute; inset: 0; z-index: -1;
+    background: linear-gradient(to bottom, rgba(11,13,16,0) 25%, rgba(11,13,16,.75) 62%, rgba(11,13,16,.96) 100%); }
+  .book:hover img, .book:focus-visible img { transform: scale(1.04); }
+  .badge { position: absolute; top: 14px; left: 14px; background: var(--gold); color: var(--ink);
+    font: 700 12px/1 Arial, sans-serif; letter-spacing: .14em; padding: 7px 10px; border-radius: 999px; }
+  h2 { margin: 0 0 4px; font-size: clamp(28px, 8vw, 44px); letter-spacing: .05em; line-height: 1.05; text-shadow: 0 2px 18px #000; }
+  .sub { font-style: italic; font-size: clamp(16px, 4.4vw, 20px); text-shadow: 0 1px 10px #000; }
+  .row { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; margin-top: 14px; }
+  .cta { display: inline-block; color: var(--bone); font-weight: 700; font-size: 16px; padding: 13px 24px;
+    border-radius: 999px; min-height: 48px; }
+  .dracula .cta { background: #9B1C1F; box-shadow: 0 6px 26px rgba(155,28,31,.45); }
+  .poe .cta { background: #3A5E8C; box-shadow: 0 6px 26px rgba(58,94,140,.45); }
+  .free { color: var(--gold); font-size: 15px; }
+
+  footer { text-align: center; font-size: 13px; color: var(--bone-dim); padding: 6px 16px max(18px, env(safe-area-inset-bottom)); }
+  footer a { color: var(--bone-dim); }
+
+  @media (min-width: 820px) {
+    main { grid-template-columns: 1fr 1fr; gap: 20px; padding: 0 32px 24px; max-width: 1200px; width: 100%; margin: 0 auto; }
+    .book { min-height: 78svh; padding: 34px 32px; }
+  }
+  @media (prefers-reduced-motion: reduce) { .book img { transition: none; } }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <p data-pt="CLÁSSICOS DE TERROR · HISTÓRIAS INTERATIVAS">HORROR CLASSICS · INTERACTIVE STORIES</p>
+  <button class="switch" id="switch" type="button" aria-label="Ver em português">PT</button>
+</header>
+
+<!-- O lançamento mais recente fica em cima, com o selo NOVO. Os links da Play levam a origem
+     (utm_source) lida do ?src= deste endereço: na bio do TikTok, usar ebooks.borzanti.com/?src=tiktok. -->
+<main>
+  <a class="book poe" data-app="com.borzanti.poe" href="https://play.google.com/store/apps/details?id=com.borzanti.poe&amp;referrer=utm_source%3Debooks%26utm_medium%3Dweb%26utm_campaign%3Debooks">
+    <img src="img/poe.webp" alt="" width="768" height="1024">
+    <span class="badge" data-pt="NOVO">NEW</span>
+    <h2>EDGAR ALLAN POE</h2>
+    <p class="sub" data-pt="Dez contos de terror, contados em mensagens">Ten horror tales, told in messages</p>
+    <div class="row">
+      <span class="cta" data-pt="Ver no Google Play">See it on Google Play</span>
+      <span class="free" data-pt="Primeiros contos grátis">First tales free</span>
+    </div>
+  </a>
+
+  <a class="book dracula" data-app="com.borzanti.dracula" href="https://play.google.com/store/apps/details?id=com.borzanti.dracula&amp;referrer=utm_source%3Debooks%26utm_medium%3Dweb%26utm_campaign%3Debooks">
+    <img src="img/dracula.webp" alt="" width="768" height="1024">
+    <h2>DRACULA</h2>
+    <p class="sub" data-pt="O romance de Bram Stoker, contado em mensagens">Bram Stoker's novel, told in messages</p>
+    <div class="row">
+      <span class="cta" data-pt="Ver no Google Play">See it on Google Play</span>
+      <span class="free" data-pt="Capítulos 1 a 3 grátis">Chapters 1 to 3 free</span>
+    </div>
+  </a>
+</main>
+
+<footer>
+  <span data-pt="Android · em português e em inglês">Android · in English and Portuguese</span> ·
+  <a href="https://poe.borzanti.com/">Poe</a> · <a href="https://dracula.borzanti.com/">Dracula</a>
+</footer>
+
+<script>
+  // Origem do clique: ?src=tiktok vira utm_source=tiktok&utm_medium=bio na Play.
+  var src = (new URLSearchParams(location.search).get('src') || '').toLowerCase().replace(/[^a-z0-9_-]/g, '').slice(0, 30);
+  if (src) {
+    document.querySelectorAll('[data-app]').forEach(function (a) {
+      var ref = 'utm_source=' + src + '&utm_medium=bio&utm_campaign=ebooks';
+      a.href = 'https://play.google.com/store/apps/details?id=' + a.dataset.app + '&referrer=' + encodeURIComponent(ref);
+    });
+  }
+
+  // Idioma: português para quem tem o celular em português (ou ?lang=pt), com o botão para trocar.
+  var nodes = document.querySelectorAll('[data-pt]');
+  nodes.forEach(function (n) { n.dataset.en = n.textContent; });
+  var btn = document.getElementById('switch');
+  function setLang(pt) {
+    document.documentElement.lang = pt ? 'pt-BR' : 'en';
+    nodes.forEach(function (n) { n.textContent = pt ? n.dataset.pt : n.dataset.en; });
+    btn.textContent = pt ? 'EN' : 'PT';
+    btn.setAttribute('aria-label', pt ? 'View in English' : 'Ver em português');
+    document.title = pt ? 'Borzanti — histórias interativas de terror' : 'Borzanti — interactive horror stories';
+  }
+  var q = new URLSearchParams(location.search).get('lang');
+  var pt = q ? q === 'pt' : /^pt/i.test(navigator.language || '');
+  setLang(pt);
+  btn.addEventListener('click', function () { pt = !pt; setLang(pt); });
+</script>
+</body>
+</html>
