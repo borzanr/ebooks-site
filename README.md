@@ -1,7 +1,7 @@
 # ebooks-site
 
 Single link-in-bio page listing Borzanti's interactive books for Android
-(*Edgar Allan Poe: Horror Tales* and *Dracula*), served by GitHub Pages at
+(*Frankenstein: Interactive Book*, coming soon; *Edgar Allan Poe: Horror Tales*; *Dracula*), served by GitHub Pages at
 **<https://ebooks.borzanti.com>**.
 
 ## Links to use
@@ -14,7 +14,7 @@ Single link-in-bio page listing Borzanti's interactive books for Android
 
 ## Maintenance
 
-The newest release goes on top with the NEW badge. To add a book, copy one
+The newest release goes on top with the NEW badge; a book that is not out yet gets the COMING SOON badge and links to its own site instead of Google Play (no `data-app`). To add a book, copy one
 `<a class="book">` block in `index.html`.
 
 ## Publishing
@@ -24,6 +24,7 @@ domain comes from `CNAME`.
 
 ## Related
 
+- [frankenstein-site](https://github.com/borzanr/frankenstein-site)
 - [Poe](https://github.com/borzanr/Poe) · [poe-site](https://github.com/borzanr/poe-site)
 - [Dracula](https://github.com/borzanr/Dracula) · [dracula-site](https://github.com/borzanr/dracula-site)
 

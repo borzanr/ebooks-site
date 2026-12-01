@@ -47,14 +47,22 @@
     border-radius: 999px; min-height: 48px; }
   .dracula .cta { background: #9B1C1F; box-shadow: 0 6px 26px rgba(155,28,31,.45); }
   .poe .cta { background: #3A5E8C; box-shadow: 0 6px 26px rgba(58,94,140,.45); }
+  .frankenstein .cta { background: #A8691F; box-shadow: 0 6px 26px rgba(168,105,31,.45); }
   .free { color: var(--gold); font-size: 15px; }
 
   footer { text-align: center; font-size: 13px; color: var(--bone-dim); padding: 6px 16px max(18px, env(safe-area-inset-bottom)); }
   footer a { color: var(--bone-dim); }
 
   @media (min-width: 820px) {
-    main { grid-template-columns: 1fr 1fr; gap: 20px; padding: 0 32px 24px; max-width: 1200px; width: 100%; margin: 0 auto; }
+    main { grid-template-columns: 1fr 1fr; gap: 20px; padding: 0 32px 24px; max-width: 1400px; width: 100%; margin: 0 auto; }
     .book { min-height: 78svh; padding: 34px 32px; }
+    h2 { font-size: clamp(26px, 3.8vw, 44px); }
+  }
+  /* Três livros lado a lado só em tela larga; FRANKENSTEIN (12 letras, uma palavra só)
+     precisa de título menor para caber na coluna. */
+  @media (min-width: 1100px) {
+    main { grid-template-columns: repeat(3, 1fr); }
+    h2 { font-size: clamp(26px, 2.4vw, 44px); }
   }
   @media (prefers-reduced-motion: reduce) { .book img { transition: none; } }
 </style>
@@ -69,6 +77,20 @@
 <!-- O lançamento mais recente fica em cima, com o selo NOVO. Os links da Play levam a origem
      (utm_source) lida do ?src= deste endereço: na bio do TikTok, usar ebooks.borzanti.com/?src=tiktok. -->
 <main>
+  <!-- Frankenstein ainda não estreou: o cartão leva ao site do livro, não à Play (o link da
+       Play daria erro). Sem data-app, o ?src= não reescreve este link. Na estreia, trocar o
+       href pelo link da Play com data-app, o selo por NOVO e "Em breve" por "Capítulos 1 a 5 grátis". -->
+  <a class="book frankenstein" href="https://frankenstein.borzanti.com/">
+    <img src="img/frankenstein.webp" alt="" width="768" height="1024">
+    <span class="badge" data-pt="EM BREVE">COMING SOON</span>
+    <h2>FRANKENSTEIN</h2>
+    <p class="sub" data-pt="O romance de Mary Shelley, contado em mensagens">Mary Shelley's novel, told in messages</p>
+    <div class="row">
+      <span class="cta" data-pt="Conhecer o livro">See the book</span>
+      <span class="free" data-pt="Em breve no Google Play">Coming soon to Google Play</span>
+    </div>
+  </a>
+
   <a class="book poe" data-app="com.borzanti.poe" href="https://play.google.com/store/apps/details?id=com.borzanti.poe&amp;referrer=utm_source%3Debooks%26utm_medium%3Dweb%26utm_campaign%3Debooks">
     <img src="img/poe.webp" alt="" width="768" height="1024">
     <span class="badge" data-pt="NOVO">NEW</span>
@@ -93,7 +115,7 @@
 
 <footer>
   <span data-pt="Android · em português e em inglês">Android · in English and Portuguese</span> ·
-  <a href="https://poe.borzanti.com/">Poe</a> · <a href="https://dracula.borzanti.com/">Dracula</a>
+  <a href="https://frankenstein.borzanti.com/">Frankenstein</a> · <a href="https://poe.borzanti.com/">Poe</a> · <a href="https://dracula.borzanti.com/">Dracula</a>
 </footer>
 
 <script>
